@@ -9,6 +9,7 @@ import { BranchUserForm } from '../components/BranchUserForm';
 import { AdminCollect } from '../components/AdminCollect';
 import { ExpenseManager } from '../components/ExpenseManager';
 import { Reports } from '../components/Reports';
+import { BoxAnalytics } from '../components/BoxAnalytics';
 import { AuditLog } from '../components/AuditLog';
 import { CentralCash } from '../components/CentralCash';
 import { DataBackup } from '../components/DataBackup';
@@ -356,7 +357,12 @@ export function AdminPage({ userId }: Props) {
   } else if (section === 'kasa') {
     content = <CentralCash />;
   } else if (section === 'rapor') {
-    content = <Reports branches={branches} />;
+    content = (
+      <>
+        <Reports branches={branches} />
+        <BoxAnalytics branches={branches} />
+      </>
+    );
   } else if (section === 'sifre') {
     content = <PasswordChange required={false} onDone={() => {}} />;
   } else {
