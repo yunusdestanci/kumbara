@@ -13,10 +13,11 @@ import { AuditLog } from '../components/AuditLog';
 import { CentralCash } from '../components/CentralCash';
 import { DataBackup } from '../components/DataBackup';
 import { RestoreBackup } from '../components/RestoreBackup';
+import { PasswordChange } from '../components/PasswordChange';
 import { printReceipt } from '../lib/receipt';
 import './admin.css';
 
-type Section = 'ana' | 'subeler' | 'kumbara' | 'toplama' | 'teslim' | 'harcama' | 'kasa' | 'rapor' | 'gecmis' | 'yedek';
+type Section = 'ana' | 'subeler' | 'kumbara' | 'toplama' | 'teslim' | 'harcama' | 'kasa' | 'rapor' | 'gecmis' | 'yedek' | 'sifre';
 
 const MENU: { key: Section; label: string }[] = [
   { key: 'ana', label: 'Ana sayfa' },
@@ -29,6 +30,7 @@ const MENU: { key: Section; label: string }[] = [
   { key: 'rapor', label: 'Raporlar' },
   { key: 'gecmis', label: 'Değişiklik kayıtları' },
   { key: 'yedek', label: 'Yedekleme' },
+  { key: 'sifre', label: 'Şifre değiştir' },
 ];
 
 interface CollRow {
@@ -355,6 +357,8 @@ export function AdminPage({ userId }: Props) {
     content = <CentralCash />;
   } else if (section === 'rapor') {
     content = <Reports branches={branches} />;
+  } else if (section === 'sifre') {
+    content = <PasswordChange required={false} onDone={() => {}} />;
   } else {
     content = <AuditLog />;
   }
